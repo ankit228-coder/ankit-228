@@ -1,0 +1,154 @@
+<!-- templates/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zentra Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="dashboard-wrapper">
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+      <h2 class="logo">📘 Zentra</h2>
+      <nav>
+        <ul class="nav-list">
+          <li class="active">Dashboard</li>
+          <li>Items</li>
+          <li>Banking</li>
+          <li>Sales</li>
+          <li>Purchases</li>
+          <li><a href="/transactions">Transactions</a></li>
+          <li>Contacts</li>
+          <li>Invoices</li>
+          <li>Reports</li>
+          <li>Documents</li>
+          <li>Settings</li>
+          <hr />
+          <li class="addon">Payroll</li>
+          <li class="addon">GST & Tax</li>
+          <li class="addon">Budget</li>
+          <li class="addon">Audit Trail</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <h3>Welcome back, Admin</h3>
+        <div class="topbar-right">
+          <span class="notif">🔔</span>
+          <div class="user-profile">👤</div>
+        </div>
+      </header>
+
+      <!-- Cards -->
+      <section class="cards">
+        <div class="card receivables glass">
+          <h4>Total Receivables</h4>
+          <p class="amount">₹{{ total_receivables }}</p>
+          <div class="bar">
+            <div class="current" style="width: 80%"></div>
+            <div class="overdue" style="width: 20%"></div>
+          </div>
+          <small>Current: ₹{{ receivable_current }} | Overdue: ₹{{ receivable_overdue }}</small>
+        </div>
+        <div class="card payables glass">
+          <h4>Total Payables</h4>
+          <p class="amount">₹{{ total_payables }}</p>
+          <div class="bar">
+            <div class="current" style="width: 65%"></div>
+            <div class="overdue" style="width: 35%"></div>
+          </div>
+          <small>Current: ₹{{ payable_current }} | Overdue: ₹{{ payable_overdue }}</small>
+        </div>
+        <div class="card profit glass">
+          <h4>Net Profit</h4>
+          <p class="amount">₹{{ net_profit }}</p>
+          <small>Income: ₹{{ total_gains }} | Expenses: ₹{{ total_expenses }}</small>
+        </div>
+        <div class="card cash glass">
+          <h4>Cash in Bank</h4>
+          <p class="amount">₹{{ cash_in_bank }}</p>
+          <small>Last updated: {{ last_updated }}</small>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts">
+        <div class="chart-container glass">
+          <h4>Monthly Gains vs Expenses</h4>
+          <canvas id="barChart" width="400" height="200"></canvas>
+        </div>
+        <div class="chart-container glass">
+          <h4>Cash Flow Over Time</h4>
+          <canvas id="lineChart" width="400" height="200"></canvas>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Chart JS Scripts -->
+  <script>
+    // Bar Chart: Monthly Gains vs Expenses
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: {{ months | tojson }},
+        datasets: [
+          {
+            label: 'Gains',
+            data: {{ gains_data | tojson }},
+            backgroundColor: 'rgba(0, 200, 83, 0.7)'
+          },
+          {
+            label: 'Expenses',
+            data: {{ expenses_data | tojson }},
+            backgroundColor: 'rgba(255, 82, 82, 0.7)'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+
+    // Line Chart: Cash Flow
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: {{ months | tojson }},
+        datasets: [{
+          label: 'Cash Flow',
+          data: {{ cashflow | tojson }},
+          borderColor: '#00bcd4',
+          fill: true,
+          backgroundColor: 'rgba(0, 188, 212, 0.1)',
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

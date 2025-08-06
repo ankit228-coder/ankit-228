@@ -1,0 +1,162 @@
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0d1117;
+  color: #f0f6fc;
+  padding: 40px;
+}
+
+/* Container */
+.expenses-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(15px);
+  animation: fadeIn 0.7s ease;
+}
+
+/* Header */
+.expenses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.expenses-header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.add-expense-btn {
+  background: #00c6ff;
+  color: #fff;
+  padding: 10px 18px;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  font-size: 14px;
+}
+
+.add-expense-btn:hover {
+  background: #00a6e0;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00c6ff66;
+}
+
+/* Table */
+.expenses-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.expenses-table th,
+.expenses-table td {
+  text-align: left;
+  padding: 16px 20px;
+}
+
+.expenses-table thead {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.expenses-table th {
+  color: #cfcfcf;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+.expenses-table tbody tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.2s ease;
+}
+
+.expenses-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.expenses-table td {
+  font-size: 15px;
+  color: #e2e8f0;
+}
+
+/* Edit Button */
+.edit-btn {
+  background: transparent;
+  border: 1px solid #00c6ff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #00c6ff;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-decoration: none;
+}
+
+.edit-btn:hover {
+  text-decoration: none;
+  background: #00c6ff22;
+  box-shadow: 0 0 8px #00c6ff44;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gain-form input,
+.gain-form select,
+.gain-form textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: none;
+  color: white;
+  font-size: 1rem;
+}
+
+.gain-form button {
+
+  background: #0072ff;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.gain-form button:hover {
+  background: #0059d4;
+}
+
+option {
+  background: rgba(17, 17, 17, 0.979);
+  color: #fff;
+}

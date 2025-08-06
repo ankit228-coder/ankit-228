@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zentra - Profit & Loss</title>
+  <link rel="stylesheet" href="/static/expenses.css" />
+  <style>
+    .summary-container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #1e1e2f;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 1.1rem;
+    }
+    .profit {
+      font-weight: bold;
+      font-size: 1.3rem;
+      margin-top: 20px;
+    }
+    .profit.positive { color: #00ff9c; }
+    .profit.negative { color: #ff4b4b; }
+
+    canvas {
+        max-width: 1300px;
+    }
+
+    .chart-div {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .chart-container {
+        height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div class="summary-container">
+    <h1>Profit & Loss Summary</h1>
+    <div class="summary-row">
+      <span>Total Gains:</span>
+      <span>₹{{ total_gains }}</span>
+    </div>
+    <div class="summary-row">
+      <span>Total Expenses:</span>
+      <span>₹{{ total_expenses }}</span>
+    </div>
+    <div class="summary-row profit {{ 'positive' if profit >= 0 else 'negative' }}">
+      <span>Net {{ 'Profit' if profit >= 0 else 'Loss' }}:</span>
+      <span>₹{{ profit }}</span>
+    </div>
+  </div>
+</body>
+</html>
+
+<div class="chart-div">
+    <div class="chart-container"><canvas id="profitChart"></canvas></div>
+    <div class="chart-container"><canvas id="lineChart"></canvas></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  const ctx = document.getElementById('profitChart').getContext('2d');
+
+  const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Gains', 'Expenses', '{{ "Profit" if profit >= 0 else "Loss" }}'],
+      datasets: [{
+        label: 'Amount (₹)',
+        data: [{{ total_gains }}, {{ total_expenses }}, {{ profit }}],
+        backgroundColor: [
+          '#00ff9c',
+          '#ff4b4b',
+          '{{ "#00c6ff" if profit >= 0 else "#ff007f" }}'
+        ],
+        borderRadius: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return '₹' + context.raw;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            callback: value => '₹' + value
+          }
+        }
+      }
+    }
+  });
+  const lineCtx = document.getElementById('lineChart').getContext('2d');
+  new Chart(lineCtx, {
+    type: 'line',
+    data: {
+      labels: {{ months | tojson }},
+      datasets: [
+        {
+          label: 'Monthly Gains',
+          data: {{ monthly_gains | tojson }},
+          borderColor: '#00c853',
+          backgroundColor: 'rgba(0, 200, 83, 0.2)',
+          fill: true,
+          tension: 0.3
+        },
+        {
+          label: 'Monthly Expenses',
+          data: {{ monthly_expenses | tojson }},
+          borderColor: '#d50000',
+          backgroundColor: 'rgba(213, 0, 0, 0.2)',
+          fill: true,
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { callback: value => '₹' + value }
+        }
+      }
+    }
+  });
+</script>

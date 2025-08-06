@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Gains</title>
+  <link rel="stylesheet" href="/static/expenses.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: #0e0e12;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 12px;
+    }
+
+    .edit-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 30px 40px;
+      width: 400px;
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .update-btn {
+      width: 100%;
+      padding: 12px;
+      background: #0072ff;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .update-btn:hover {
+      background: #0059d4;
+    }
+
+    .submit-expense-btn {
+      background: #00c9ff;
+      border: 1px solid #00c6ff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      color: white;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .submit-expense-btn:hover {
+      background: #00c6ff22;
+      box-shadow: 0 0 8px #00c6ff44;
+    }
+
+    .expense-container {
+      display: none;
+      margin-top: 20px;
+      background: #f5f5f5;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .expense-container input,
+    .expense-container select,
+    .expense-container textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    option {
+      background: rgba(17, 17, 17, 0.979);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="gain-container">
+    <h1>Edit Gains</h1>
+    <form method="POST">
+      <input type="text" name="title" placeholder="Title" value="{{ gain.title }}" required>
+      <input type="number" name="amount" placeholder="Amount (₹)" value="{{ gain.amount }}" step="0.01" required>
+      <select name="category" required>
+        <option value="">Select Category</option>
+        <option value="Food" {% if gain.category == 'Food' %}selected{% endif %}>Food</option>
+        <option value="Utilities" {% if gain.category == 'Utilities' %}selected{% endif %}>Utilities</option>
+        <option value="Software" {% if gain.category == 'Software' %}selected{% endif %}>Software</option>
+        <option value="Transport" {% if gain.category == 'Transport' %}selected{% endif %}>Transport</option>
+        <option value="Other" {% if gain.category == 'Other' %}selected{% endif %}>Other</option>
+      </select>
+      <input type="date" name="date" value="{{ gain.date }}" required>
+      <textarea name="note" placeholder="note">{{ gain.note }}</textarea>
+      <button type="submit" class="submit-expense-btn">Update Gains</button>
+    </form>
+  </div>
+</body>
+</html>
